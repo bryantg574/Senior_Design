@@ -1,0 +1,24 @@
+# Environments
+.venv/
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Data, logs and old scripts
+*.csv
+debug.log
+Scraping/insert_events.sql
+Scraping/fixing_films.py
+Scraping/migratingVenues.py
+frontend/src/assets/
