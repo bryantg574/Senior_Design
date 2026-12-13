@@ -29,9 +29,9 @@ const API_BASE_URL = import.meta.env.DEV
   ? (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000")
   : window.location.origin;
 const FEEDBACK_KEY = "la-event-discovery.feedback";
-const MOVIE_SAVES_KEY = "webbed.movieSaves";
-const MOVIE_SHARES_KEY = "webbed.movieShares";
-const PICK_SEED_KEY = "webbed.pickSeed";
+const MOVIE_SAVES_KEY = "pick.movieSaves";
+const MOVIE_SHARES_KEY = "pick.movieShares";
+const PICK_SEED_KEY = "pick.pickSeed";
 const PAGE_LIMIT = 60;
 
 async function requestSaved(method = "GET", eventId = null, signal) {
@@ -40,7 +40,7 @@ async function requestSaved(method = "GET", eventId = null, signal) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     credentials: "include",
-    headers: method === "GET" ? {} : { "X-Webbed-Request": "1" },
+    headers: method === "GET" ? {} : { "X-Pick-Request": "1" },
     signal,
   });
 
@@ -62,7 +62,7 @@ async function requestSaved(method = "GET", eventId = null, signal) {
 async function requestShares(method = "GET", shareId = null, payload = null, signal) {
   const path = shareId == null ? "/me/shares" : `/me/shares/${encodeURIComponent(shareId)}`;
   const headers = {};
-  if (method !== "GET") headers["X-Webbed-Request"] = "1";
+  if (method !== "GET") headers["X-Pick-Request"] = "1";
   if (payload != null) headers["Content-Type"] = "application/json";
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -91,7 +91,7 @@ async function requestShares(method = "GET", shareId = null, payload = null, sig
 
 async function requestLobbyApi(path, { method = "GET", payload = null, signal } = {}) {
   const headers = {};
-  if (method !== "GET") headers["X-Webbed-Request"] = "1";
+  if (method !== "GET") headers["X-Pick-Request"] = "1";
   if (payload != null) headers["Content-Type"] = "application/json";
   
   const response = await fetch(`${API_BASE_URL}${path}`, {
@@ -233,7 +233,7 @@ function getOrCreatePickSeed() {
     sessionStorage.setItem(PICK_SEED_KEY, generated);
     return generated;
   } catch {
-    return "webbed-session-seed";
+    return "pick-session-seed";
   }
 }
 
@@ -1352,7 +1352,7 @@ export default function App() {
       if (authStatus === "guest") return;
 
       if (authStatus !== "signed-in") {
-        throw new Error("Wait for Webbed to finish checking your account.");
+        throw new Error("Wait for Pick to finish checking your account.");
       }
 
       try {
@@ -1421,7 +1421,7 @@ export default function App() {
       if (authStatus === "guest" || shareId == null) return;
 
       if (authStatus !== "signed-in") {
-        throw new Error("Wait for Webbed to finish checking your account.");
+        throw new Error("Wait for Pick to finish checking your account.");
       }
 
       try {
@@ -1825,7 +1825,7 @@ async function handleAuthSubmit(event) {
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
-        "X-Webbed-Request": "1",
+        "X-Pick-Request": "1",
       },
       body: JSON.stringify(payload),
     });
@@ -1847,7 +1847,7 @@ async function handleAuthSubmit(event) {
     setLogoutError("");
     setSavedActionError("");
   } catch {
-    setLoginError("Couldn’t reach Webbed. Check that the API is running.");
+    setLoginError("Couldn’t reach Pick. Check that the API is running.");
   } finally {
     setSigningIn(false);
   }
@@ -1857,7 +1857,7 @@ async function handleAuthSubmit(event) {
       if (authStatus === "guest") return;
 
       if (authStatus !== "signed-in") {
-        throw new Error("Wait for Webbed to finish checking your account.");
+        throw new Error("Wait for Pick to finish checking your account.");
       }
 
       try {
@@ -1884,7 +1884,7 @@ async function handleAuthSubmit(event) {
       if (authStatus === "guest") return null;
 
       if (authStatus !== "signed-in") {
-        throw new Error("Wait for Webbed to finish checking your account.");
+        throw new Error("Wait for Pick to finish checking your account.");
       }
 
       try {
@@ -1990,7 +1990,7 @@ async function handleAuthSubmit(event) {
       const response = await fetch(`${API_BASE_URL}/auth/logout`, {
         method: "POST",
         credentials: "include",
-        headers: { "X-Webbed-Request": "1" },
+        headers: { "X-Pick-Request": "1" },
       });
 
       if (!response.ok) {
@@ -2008,14 +2008,14 @@ async function handleAuthSubmit(event) {
   }
 
   return (
-    <div className="webbed-shell">
+    <div className="pick-shell">
       <header className="top-nav">
         <button
           type="button"
           className="brand-wordmark"
           onClick={() => switchTab("pick")}
         >
-          Webbed.
+          Pick.
         </button>
 
         <nav className="nav-pill-bar" aria-label="Primary navigation">
@@ -2707,11 +2707,11 @@ async function handleAuthSubmit(event) {
         )}
 
         {activeTab === "about" && (
-          <section className="stage-center-page" aria-label="About Webbed">
+          <section className="stage-center-page" aria-label="About Pick">
             <div className="glass-panel centered-panel">
-              <h2>About Webbed.</h2>
+              <h2>About Pick.</h2>
               <p className="panel-subtitle">
-                Webbed helps you discover local concerts, film screenings, nightlife, and arts
+                Pick helps you discover local concerts, film screenings, nightlife, and arts
                 events across Los Angeles without endless scrolling.
               </p>
               <p className="panel-subtitle">

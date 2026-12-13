@@ -32,7 +32,7 @@ load_dotenv()
 password_hasher = PasswordHash.recommended()
 DUMMY_PASSWORD_HASH = password_hasher.hash(secrets.token_urlsafe(32))
 
-SESSION_COOKIE_NAME = "webbed_session"
+SESSION_COOKIE_NAME = "pick_session"
 SESSION_LIFETIME = timedelta(days=7)
 SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "true").lower() == "true"
 
@@ -602,9 +602,9 @@ def get_current_user(request: Request, response: Response):
 def save_event(
     event_id: int,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid save request.")
 
     with closing(get_db_connection()) as conn:
@@ -630,7 +630,7 @@ def save_event(
 
 @app.post("/auth/logout", status_code=204)
 def logout_user(request: Request):
-    if request.headers.get("X-Webbed-Request") != "1":
+    if request.headers.get("X-Pick-Request") != "1":
         raise HTTPException(status_code=403, detail="Invalid logout request.")
 
     session_token = request.cookies.get(SESSION_COOKIE_NAME)
@@ -661,9 +661,9 @@ def logout_user(request: Request):
 def login_user(
     body: LoginRequest,
     response: Response,
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid login request.")
 
     rows = fetch_rows(
@@ -719,9 +719,9 @@ def login_user(
 def save_event(
     event_id: int,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid save request.")
 
     with closing(get_db_connection()) as conn:
@@ -796,9 +796,9 @@ def get_saved_events(current_user: dict = Depends(get_current_user)):
 def remove_saved_event(
     event_id: int,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid remove request.")
 
     with closing(get_db_connection()) as conn:
@@ -858,9 +858,9 @@ class ShareCreateRequest(BaseModel):
 def record_share(
     body: ShareCreateRequest,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid share request.")
 
     shared_url = body.shared_url.strip() if isinstance(body.shared_url, str) else None
@@ -1048,9 +1048,9 @@ def get_shared_events(current_user: dict = Depends(get_current_user)):
 def remove_shared_event(
     share_id: int,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid remove request.")
 
     with closing(get_db_connection()) as conn:
@@ -1170,9 +1170,9 @@ def create_occurrence_lobby(
     occurrence_id: int,
     body: LobbyCreateRequest,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid create lobby request.")
 
     lobby_name = body.name.strip()
@@ -1286,9 +1286,9 @@ def _update_lobby_membership(lobby_id: int, user_id: int, join: bool):
 def join_lobby(
     lobby_id: int,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid join lobby request.")
     return _update_lobby_membership(lobby_id, current_user["id"], join=True)
 
@@ -1297,9 +1297,9 @@ def join_lobby(
 def leave_lobby(
     lobby_id: int,
     current_user: dict = Depends(get_current_user),
-    x_webbed_request: str = Header(default=""),
+    x_pick_request: str = Header(default=""),
 ):
-    if x_webbed_request != "1":
+    if x_pick_request != "1":
         raise HTTPException(status_code=403, detail="Invalid leave lobby request.")
     return _update_lobby_membership(lobby_id, current_user["id"], join=False)
 

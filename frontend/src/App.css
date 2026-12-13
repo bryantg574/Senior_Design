@@ -1,22 +1,22 @@
 /* frontend/src/App.css */
 :root {
-  --webbed-bg: #545454;
-  --webbed-bg-deep: #252525;
-  --webbed-card-surface: linear-gradient(155deg, #545454 0%, #252525 100%);
-  --webbed-glass: rgba(207, 207, 207, 0.1);
-  --webbed-glass-strong: rgba(207, 207, 207, 0.2);
-  --webbed-border: rgba(207, 207, 207, 0.28);
-  --webbed-text: #ffffff;
-  --webbed-text-muted: #cfcfcf;
-  --webbed-text-subtle: rgba(207, 207, 207, 0.72);
+  --pick-bg: #545454;
+  --pick-bg-deep: #252525;
+  --pick-card-surface: linear-gradient(155deg, #545454 0%, #252525 100%);
+  --pick-glass: rgba(207, 207, 207, 0.1);
+  --pick-glass-strong: rgba(207, 207, 207, 0.2);
+  --pick-border: rgba(207, 207, 207, 0.28);
+  --pick-text: #ffffff;
+  --pick-text-muted: #cfcfcf;
+  --pick-text-subtle: rgba(207, 207, 207, 0.72);
 }
 
 html {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: rgba(125, 125, 125, 0.55) transparent;
-  background-color: var(--webbed-bg-deep);
-  background-image: var(--webbed-card-surface);
+  background-color: var(--pick-bg-deep);
+  background-image: var(--pick-card-surface);
   background-size: 100vw 100vh;
   background-attachment: fixed;
   background-repeat: no-repeat;
@@ -49,12 +49,12 @@ html::-webkit-scrollbar-thumb:hover,
   background: rgba(125, 125, 125, 0.78);
 }
 
-.webbed-shell {
+.pick-shell {
   position: relative;
   width: 100%;
   min-height: 100svh;
-  background: var(--webbed-bg-deep);
-  color: var(--webbed-text);
+  background: var(--pick-bg-deep);
+  color: var(--pick-text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
 }
@@ -85,7 +85,7 @@ html::-webkit-scrollbar-thumb:hover,
   background: none;
   border: 0;
   padding: 0.25rem 0;
-  color: var(--webbed-text);
+  color: var(--pick-text);
   font-family: inherit;
   font-size: 1.35rem;
   font-weight: 700;
@@ -110,7 +110,7 @@ html::-webkit-scrollbar-thumb:hover,
 .nav-pill-btn {
   border: 1px solid transparent;
   background: transparent;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
   font-family: inherit;
   font-size: 0.92rem;
   font-weight: 500;
@@ -121,12 +121,12 @@ html::-webkit-scrollbar-thumb:hover,
 }
 
 .nav-pill-btn:hover {
-  color: var(--webbed-text);
+  color: var(--pick-text);
   background: rgba(255, 255, 255, 0.1);
 }
 
 .nav-pill-btn.active {
-  color: var(--webbed-text);
+  color: var(--pick-text);
   background: rgba(37, 37, 37, 0.55);
   border-color: rgba(207, 207, 207, 0.38);
   font-weight: 500;
@@ -141,7 +141,7 @@ html::-webkit-scrollbar-thumb:hover,
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: var(--webbed-text);
+  color: var(--pick-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -177,7 +177,7 @@ html::-webkit-scrollbar-thumb:hover,
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: var(--webbed-bg-deep);
+  background: var(--pick-bg-deep);
   isolation: isolate;
 }
 
@@ -191,7 +191,7 @@ html::-webkit-scrollbar-thumb:hover,
   padding-bottom: 5rem;
   display: flex;
   flex-direction: column;
-  background: var(--webbed-card-surface);
+  background: var(--pick-card-surface);
   border-radius: 0;
   box-shadow: none;
   overflow: hidden;
@@ -452,7 +452,7 @@ html::-webkit-scrollbar-thumb:hover,
   margin: 0;
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
   max-width: 62ch;
   white-space: pre-line;
 }
@@ -468,7 +468,7 @@ html::-webkit-scrollbar-thumb:hover,
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.88rem;
   line-height: 1.45;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 .detail-screening-facts p {
@@ -515,7 +515,7 @@ html::-webkit-scrollbar-thumb:hover,
 }
 
 .meta-label {
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
   font-weight: 600;
 }
 
@@ -564,7 +564,7 @@ html::-webkit-scrollbar-thumb:hover,
   text-align: center;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -662,7 +662,7 @@ html::-webkit-scrollbar-thumb:hover,
 }
 
 .paper-kicker.light {
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .paper-attending-summary {
@@ -960,7 +960,7 @@ html::-webkit-scrollbar-thumb:hover,
   padding: 0.4rem 1rem;
   border-radius: 999px;
   font-size: 0.78rem;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
   background: rgba(37, 37, 37, 0.72);
   border: 1px solid rgba(207, 207, 207, 0.26);
   backdrop-filter: blur(12px);
@@ -1073,7 +1073,7 @@ html::-webkit-scrollbar-thumb:hover,
   gap: 0.35rem;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 .share-note-label input {
@@ -1102,8 +1102,8 @@ html::-webkit-scrollbar-thumb:hover,
   min-height: 100svh;
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--webbed-bg-deep);
-  background-image: var(--webbed-card-surface);
+  background-color: var(--pick-bg-deep);
+  background-image: var(--pick-card-surface);
   background-size: 100vw 100vh;
   background-attachment: fixed;
   background-repeat: no-repeat;
@@ -1117,8 +1117,8 @@ html::-webkit-scrollbar-thumb:hover,
   min-height: 100svh;
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--webbed-bg-deep);
-  background-image: var(--webbed-card-surface);
+  background-color: var(--pick-bg-deep);
+  background-image: var(--pick-card-surface);
   background-size: 100vw 100vh;
   background-attachment: fixed;
   background-repeat: no-repeat;
@@ -1158,7 +1158,7 @@ html::-webkit-scrollbar-thumb:hover,
   margin: 0;
   font-size: 0.98rem;
   line-height: 1.55;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 .error-text {
@@ -1211,7 +1211,7 @@ html::-webkit-scrollbar-thumb:hover,
   margin: 0;
   text-align: center;
   font-size: 1.05rem;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 /* Find View & Browsable Feed */
@@ -1254,7 +1254,7 @@ html::-webkit-scrollbar-thumb:hover,
   text-align: left;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 .find-select-label select {
@@ -1312,7 +1312,7 @@ html::-webkit-scrollbar-thumb:hover,
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .filter-bar {
@@ -1361,7 +1361,7 @@ html::-webkit-scrollbar-thumb:hover,
   text-align: left;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 .nearby-search input {
@@ -1409,7 +1409,7 @@ html::-webkit-scrollbar-thumb:hover,
 .find-summary {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 /* Even-height Find grid: 3 cols -> 2 cols -> 1 col */
@@ -1511,12 +1511,12 @@ html::-webkit-scrollbar-thumb:hover,
 }
 
 .feed-card-venue {
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
   font-size: 0.86rem;
 }
 
 .feed-card-price {
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
   font-size: 0.84rem;
   font-weight: 600;
 }
@@ -1539,7 +1539,7 @@ html::-webkit-scrollbar-thumb:hover,
   font-size: 0.88rem;
   line-height: 1.45;
   min-height: 4.35em;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -1587,7 +1587,7 @@ html::-webkit-scrollbar-thumb:hover,
   position: fixed;
   inset: 0;
   z-index: 35;
-  color: var(--webbed-text);
+  color: var(--pick-text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: rgba(37, 37, 37, 0.72);
   backdrop-filter: blur(8px);
@@ -1679,7 +1679,7 @@ html::-webkit-scrollbar-thumb:hover,
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.48);
   display: flex;
   flex-direction: column;
-  background: var(--webbed-card-surface);
+  background: var(--pick-card-surface);
   overflow: hidden;
   touch-action: pan-y;
   cursor: grab;
@@ -1745,7 +1745,7 @@ html::-webkit-scrollbar-thumb:hover,
 
 .feed-screening-venue {
   font-size: 0.8rem;
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .load-more-row {
@@ -1798,7 +1798,7 @@ html::-webkit-scrollbar-thumb:hover,
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .saved-controls select {
@@ -1900,13 +1900,13 @@ html::-webkit-scrollbar-thumb:hover,
 
 .saved-showtime-venue {
   font-size: 0.76rem;
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .saved-no-showtimes {
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .saved-item-actions {
@@ -1919,7 +1919,7 @@ html::-webkit-scrollbar-thumb:hover,
 .remove-saved-btn {
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: transparent;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
   border-radius: 999px;
   padding: 0.4rem 0.9rem;
   font-family: inherit;
@@ -1960,7 +1960,7 @@ html::-webkit-scrollbar-thumb:hover,
 
 .stat-label {
   font-size: 0.78rem;
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .profile-my-lobbies {
@@ -2025,13 +2025,13 @@ html::-webkit-scrollbar-thumb:hover,
   margin: 0;
   font-size: 0.84rem;
   font-weight: 550;
-  color: var(--webbed-text-muted);
+  color: var(--pick-text-muted);
 }
 
 .profile-lobby-meta {
   margin: 0;
   font-size: 0.78rem;
-  color: var(--webbed-text-subtle);
+  color: var(--pick-text-subtle);
 }
 
 .profile-lobby-actions {
