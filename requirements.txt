@@ -22,3 +22,4 @@ tzdata==2026.5
 uvicorn==0.54.0
 pwdlib[argon2]==0.4.2
 email-validator==2.4.0
+python-dotenv
